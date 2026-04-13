@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head><title>User Details</title></head>
+<body>
+<div id="containerDiv" style="border:5px; width=100% ; hight=500px ">
+<marquee bgcolor="light blue"> Enter Your Details below... </marquee>
+<fieldset><legend> </legend>
+
+<div id="photoDiv" style="border:5px; width=20% ; hight=500px; position: relative; float:left; ">
+
+
+<fieldset><legend></legend>
+<h1>USER DETAILS</h1>
+<img src ="https://media.istockphoto.com/id/1464968662/vector/user-details-and-access-icon-concept.jpg?s=170667a&w=0&k=20&c=418dylQC6pvxiyULPSjEtT5dCr0MW_8PkoAntygBP8g=" height ="250"/>
+</fieldset>
+ </div>
+<div id="formDiv"  style="border:5px; width=70% ; hight=500px;float:justify-right">
+<fieldset><legend> </legend>
+<form id="myForm">
+ 
+ <fieldset><legend>REQUIRED</legend>
+<p><label for="name">Name:</label>
+
+<input type = "text" id="name" value= "" placeholder="Enter your Name"/>
+
+<p><label for="name">Age:</label>
+<input type = "text" id="age" value= "" placeholder="Enter your AGE"/></p>
+<p>
+<label for="name">Address:</label>
+<input type = "text" id = "address" value"" placeholder = "Enter your address"/>
+</p>
+
+<p>
+<p><label for="name">Gender:</label>
+<input type ="radio" id ="male" value ="Male" name = "gender">Male
+<input type ="radio" id ="female "  value ="Female" name = "gender">Female
+<input type ="radio" id ="third gender"   value ="Third gender" name = "gender">Third gender
+</p>
+
+
+<label for="occupation">Choose your Occupation:</label>
+<select id="occupation" name="occupation">
+  <option value="other">Other</option>
+  <option value="doctor">Doctor</option>
+  <option value="lawyer">Lawyer</option>
+  <option value="engineer" selected>Engineer</option>
+</select></p>
+<!--<p> 
+<label for="hobbies:">Select your hobbies:</label>
+  <br>
+  <input type="checkbox" id="reading" value="Reading" name="hobbies"> Reading<br>
+  <input type="checkbox" id="sports" value="Sports"  name="hobbies"> Sports<br>
+  <input type="checkbox" id="music" value="Music"  name="hobbies"> Music<br>
+  
+</p>
+-->
+<p style="float:right">
+<input type = "button" name= "submit" value="Click Here" onClick="getUserDetails(
+	document.getElementById('name').value,
+	document.getElementById('age').value,
+	document.getElementById('address').value,
+	document.querySelector('input[name=gender]:checked')?.value,
+	document.getElementById('occupation').value
+	);"
+/>
+</p>
+</fieldset>
+ 
+</form>
+</fieldset>
+ </div>
+</fieldset>
+</div>
+
+
+
+
+<div id="userData" style="Display:block">
+ 
+<fieldset id="fieldsetUserData"><label>Users Data</label>
+<table id="userDataTable" style="border: 1px solid;border-width:4px">
+<tr>
+ <th>S.No.</th>
+<th>Name</th>
+<th>Age</th>
+<th>Address</th>
+<th>Gender</th>
+<th>Occupation</th>
+<th>Action</th>
+
+</tr>
+
+</table>
+<p>
+</fieldset>
+</div>
+</body>
+<script>
+function getUserDetails( name,age,address,gender,occupation){
+document.body.style.backgroundColor = "lightblue";
+document.getElementById("userData").style.display="block";
+
+/* hobbies.forEach(cb => {
+    if (cb.checked) {
+      selected.push(cb.value);
+    }
+  });
+  
+  if (selected.length > 0) {
+    alert("You selected: " + selected.join(", "));
+  } else {
+    alert("No hobbies selected!");
+  }
+  */
+alert("Getting User Data....."+name+" "+age+" "+address+" "+gender+" "+occupation+" ");
+
+console.log(document.lastModified);
+
+//alert("Document Information Methods:");
+//alert("Document Information Methods \n\n Now Updated Titel: "+ (document.title)+"\n URL "+(document.URL)+"\n domain:"+ (document.domain)+"\n lastModified at:"+ (document.lastModified)+" "+ +" ");
+
+document.title = "Saved Users List";
+   // Create new element
+      let newDiv = document.createElement("div");
+      newDiv.innerText = "Document Information for : " + name + "! \n" + ("Document Information Methods\n\n Now Updated Titel: "+ (document.title)+"\n URL "+(document.URL)+"\n domain:"+ (document.domain)+"\n lastModified at:"+ (document.lastModified)+" "+ +" ");
+
+
+      // Append to body
+      //document.body.appendChild(newDiv);
+	  appendNewUserData(name,age,address,gender,occupation);
+
+}
+function appendNewUserData(name,age,address,gender,occupation){
+let table=document.getElementById("userDataTable");
+table.style.backgroundColor="yellow";
+  // Create New row to Display User submitted Data
+      
+	  let newTr= document.createElement("tr");
+	// Serial number = current row count (excluding header)
+      let serialNo = table.rows.length; 
+	  
+	  newTr.id = "row-" + serialNo;   // ✅ sets id="row-1", "row-2", etc.
+	  
+	  let action = `<img id="${serialNo}" src="https://cdn-icons-png.flaticon.com/512/5973/5973336.png" width="25px" height="25px" onClick=deleteUserData(this.id); />`;
+	
+	[serialNo,name,age,address,gender,occupation,action].forEach((value, index) => {
+		  let td = document.createElement("td");
+ // For the last column (action), insert HTML instead of text
+    if (index === 6) {
+      td.innerHTML = value;   // ✅ renders <img>
+    } else {
+      td.innerText = value;   // ✅ plain text for other fields
+    }    newTr.appendChild(td);
+	 }); 
+	   
+	   
+ // Append tr(row with data) to table
+ 	  document.getElementById("userDataTable").appendChild(newTr);
+	 
+}
+
+function deleteUserData(id){
+alert("Do you want to delete record no. "+id);
+let table=document.getElementById("userDataTable");
+ //specific row
+table.deleteRow("row-" +id);  // removes the second row (index 1, since 0 is header)
+
+}
+function appendNewUserDataWithOutLoop(name,age,address,gender,occupation){
+  // Create New row to Display User submitted Data
+	  let newTr= document.createElement("tr");
+	  
+	  let newTd= document.createElement("td");
+		newTd.innerText= " "+name+"";
+		
+		newTr.appendChild(newTd);
+		 let newTd2= document.createElement("td");
+		newTd2.innerText=  age;
+		newTr.appendChild(newTd2);
+		
+		 let newTd3= document.createElement("td");
+		newTd3.innerText= " "+address+"";
+		
+		newTr.appendChild(newTd3);
+		
+		 let newTd4= document.createElement("td");
+		newTd4.innerText= " "+gender+"";
+		
+		newTr.appendChild(newTd4);
+		 let newTd5= document.createElement("td");
+		newTd5.innerText= " "+occupation+"";
+		
+		newTr.appendChild(newTd5);
+	  // newTr.innerText= "* "+name+" "+age+" "+address+" "+gender+" "+occupation+" ";
+	   
+	   
+ // Append to body
+ 	  document.getElementById("userDataTable").appendChild(newTr);
+	 
+}
+function appendUserDataTODiv(name,age,address,gender,occupation){
+  // Create New Div to Display User submitted Data
+	  let newDiv1= document.createElement("div");
+	   newDiv1.innerText= "* "+name+" "+age+" "+address+" "+gender+" "+occupation+" ";
+ // Append to body
+ //     document.body.appendChild(newDiv1);
+	  document.getElementById("fieldsetUserData").appendChild(newDiv1);
+	 
+}
+function getSelectedGender(){
+   
+   
+
+}
+</script>
+<style>
+select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background-color: #f0f0f0;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</html>
